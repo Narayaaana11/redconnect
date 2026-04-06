@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RedColor Design System - Healthcare-Grade Blood Donation Platform */
+
+@layer base {
+  :root {
+    /* Core Brand Colors - Medical Crimson */
+    --background: 0 0% 100%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Primary - Deep Modern Red */
+    --primary: 348 83% 47%;
+    /* #DC143C Crimson */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 348 83% 40%;
+    --primary-muted: 348 100% 97%;
+
+    /* Secondary - Warm Gray */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 20%;
+
+    /* Muted - Soft Gray */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+
+    /* Accent - Coral/Salmon for highlights */
+    --accent: 10 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Status Colors */
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+    --info: 210 80% 52%;
+    --info-foreground: 0 0% 100%;
+    --critical: 0 90% 50%;
+    --critical-foreground: 0 0% 100%;
+
+    /* Blood Group Colors */
+    --blood-a: 0 75% 50%;
+    --blood-b: 210 75% 50%;
+    --blood-ab: 270 60% 50%;
+    --blood-o: 142 60% 42%;
+
+    /* Borders & Inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 0 72% 45%;
+
+    --radius: 0.625rem;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 220 15% 30%;
+    --sidebar-primary: 0 72% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 50% 97%;
+    --sidebar-accent-foreground: 0 72% 40%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 0 72% 45%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0, 72%, 45%) 0%, hsl(10, 80%, 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(0, 50%, 99%) 100%);
+    --gradient-urgent: linear-gradient(135deg, hsl(0, 90%, 50%) 0%, hsl(20, 90%, 55%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(142, 70%, 40%) 0%, hsl(160, 65%, 45%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.08), 0 2px 4px -2px hsl(0 0% 0% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.08), 0 4px 6px -4px hsl(0 0% 0% / 0.04);
+    --shadow-card: 0 2px 8px -2px hsl(0 0% 0% / 0.08), 0 6px 20px -4px hsl(0 0% 0% / 0.06);
+    --shadow-elevated: 0 12px 40px -8px hsl(0 72% 45% / 0.15), 0 4px 12px -2px hsl(0 0% 0% / 0.08);
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 0 70% 60%;
+    --primary-muted: 0 40% 18%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 10 75% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 0 70% 55%;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 0 70% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 40% 15%;
+    --sidebar-accent-foreground: 0 70% 60%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 0 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+
+  /* Hero Button Variant */
+  .btn-hero {
+    @apply bg-primary text-primary-foreground font-semibold px-8 py-4 rounded-xl;
+    @apply hover:opacity-90 transition-all duration-300;
+    @apply shadow-lg hover:shadow-elevated;
+    background: var(--gradient-hero);
+  }
+
+  .btn-hero-outline {
+    @apply border-2 border-primary-foreground/30 text-primary-foreground font-semibold px-8 py-4 rounded-xl;
+    @apply hover:bg-primary-foreground/10 transition-all duration-300;
+    @apply backdrop-blur-sm;
+  }
+
+  /* Status Badges */
+  .badge-available {
+    @apply bg-success/15 text-success border border-success/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-unavailable {
+    @apply bg-muted text-muted-foreground border border-border px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-emergency {
+    @apply bg-critical/15 text-critical border border-critical/20 px-3 py-1 rounded-full text-sm font-medium;
+    animation: pulse-emergency 2s infinite;
+  }
+
+  .badge-critical {
+    @apply bg-critical text-critical-foreground px-3 py-1 rounded-full text-sm font-semibold;
+    animation: pulse-emergency 1.5s infinite;
+  }
+
+  .badge-high {
+    @apply bg-warning/15 text-warning border border-warning/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-normal {
+    @apply bg-info/15 text-info border border-info/20 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Blood Group Pills */
+  .blood-group-pill {
+    @apply inline-flex items-center justify-center w-12 h-12 rounded-full font-bold text-lg;
+    @apply shadow-md transition-transform hover:scale-105;
+  }
+
+  .blood-a {
+    @apply bg-red-500 text-white;
+  }
+
+  .blood-b {
+    @apply bg-blue-500 text-white;
+  }
+
+  .blood-ab {
+    @apply bg-purple-500 text-white;
+  }
+
+  .blood-o {
+    @apply bg-emerald-500 text-white;
+  }
+
+  /* Card Styles */
+  .card-dashboard {
+    @apply bg-card rounded-2xl p-6 border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-stat {
+    @apply bg-card rounded-xl p-5 border border-border relative overflow-hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-stat::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full;
+    background: var(--gradient-hero);
+  }
+
+  /* Form Styles */
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl border border-border bg-background;
+    @apply focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none;
+    @apply transition-all duration-200;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-foreground mb-2;
+  }
+
+  /* Hero Section */
+  .hero-gradient {
+    background: var(--gradient-hero);
+    @apply relative overflow-hidden;
+  }
+
+  .hero-gradient::before {
+    content: '';
+    @apply absolute inset-0;
+    background: radial-gradient(ellipse at 30% 20%, hsl(0 70% 60% / 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, hsl(10 80% 55% / 0.2) 0%, transparent 50%);
+  }
+
+  /* Timeline */
+  .timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-border last:border-l-0 last:pb-0;
+  }
+
+  .timeline-item::before {
+    content: '';
+    @apply absolute left-0 top-0 w-4 h-4 rounded-full bg-primary -translate-x-[9px];
+  }
+
+  /* Animations */
+  @keyframes pulse-emergency {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full hover:bg-muted-foreground/30;
+}
